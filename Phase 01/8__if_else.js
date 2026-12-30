@@ -1337,6 +1337,10 @@ if (finalResult_2 !== undefined) {
 
 // ==================================================================================================================================================
 // 3. Build a fuel efficiency rating system:
+// - 20+ km/l → Excellent
+// - 15–19 km/l → Good
+// - 10–14 km/l → Average
+// - below 10 → Poor
 let distanceCovered_3 = 20;
 let fuelConsumed_3 = 20;
 let mileage_3;
@@ -1370,13 +1374,37 @@ if (mileage_3 !== undefined) {
 }
 
 // ==================================================================================================================================================
-// - 20+ km/l → Excellent
-// - 15–19 km/l → Good
-// - 10–14 km/l → Average
-// - below 10 → Poor
-
-// ==================================================================================================================================================
 // 4. Build a basic unit converter (km to miles, kg to lbs, etc.) using switch.
+let userUnit_4 = "Km"; // e.g., Km, Kg
+let resultedUnit_4 = "miles"; // e/g., miles, lbs
+
+let userInput_4 = 20;
+let finalResult_4;
+
+if (typeof userInput_4 !== "number" || Number.isNaN(userInput_4)) {
+    console.log(`Incorrect Inputs`);
+} else {
+    let conversionType = `${userUnit_4} to ${resultedUnit_4}`;
+
+    switch (conversionType) {
+        case "Km to miles":
+            finalResult_4 = `${userInput_4} Km = ${(userInput_4 * 0.62).toFixed(3)} miles`;
+            break;
+
+        case "Kg to lbs":
+            finalResult_4 = `${userInput_4} Kg = ${(userInput_4 * 2.20462).toFixed(3)} lbs`;
+            break;
+
+        default:
+            finalResult_4 = undefined;
+    }
+}
+
+if (finalResult_4 !== undefined) {
+    console.log(finalResult_4);
+} else {
+    console.log("INVALID User input values");
+}
 
 // ==================================================================================================================================================
 // 5. Build a BMI + age + activity level combined health-risk classifier.
